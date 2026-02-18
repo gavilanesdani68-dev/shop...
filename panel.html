@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi Cuenta | Shop Nova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GENERAL ===== */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffe3ec,#f3e8ff);
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    padding:15px 25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    display:flex;
+    align-items:center;
+    z-index:1000;
+}
+
+.back{
+    text-decoration:none;
+    font-size:24px;
+    margin-right:12px;
+    color:#7b2cff;
+    font-weight:bold;
+}
+
+.logo-text{
+    font-weight:800;
+    color:#7b2cff;
+    font-size:20px;
+}
+
+/* ===== CONTENEDOR ===== */
+.container{
+    padding-top:90px;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ===== MENSAJE BIENVENIDA ===== */
+.bienvenida{
+    background:white;
+    padding:60px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    text-align:center;
+    animation:aparecer 0.8s ease;
+}
+
+.bienvenida h1{
+    color:#7b2cff;
+}
+
+/* animación entrada */
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* animación salida */
+.desaparecer{
+    animation:fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+}
+
+/* ===== AREA PRODUCTOS (vacía) ===== */
+.panel{
+    display:none;
+    padding:120px 20px 40px;
+    text-align:center;
+}
+
+.panel h2{
+    color:#7b2cff;
+    font-size:32px;
+}
+
+.panel p{
+    color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<a href="index.html" class="back">←</a>
+<div class="logo-text">Shop Nova</div>
+</div>
+
+<!-- MENSAJE BIENVENIDA -->
+<div class="container">
+<div class="bienvenida" id="bienvenidaBox">
+<h1 id="mensaje"></h1>
+<p>Ahora ya puedes explorar nuestros productos y comenzar tu experiencia ✨</p>
+</div>
+</div>
+
+<!-- PANEL VACÍO PARA PRODUCTOS -->
+<div class="panel" id="panelUsuario">
+
+<h2>Tu espacio Shop Nova 💜</h2>
+<p>Aquí aparecerán tus productos, pedidos y páginas sorpresa.</p>
+
+<!-- 🔥 AQUÍ luego pondremos tu tienda -->
+
+</div>
+
+<script>
+
+const usuario = JSON.parse(localStorage.getItem("usuarioShopNova"));
+const tipo = localStorage.getItem("tipoBienvenida");
+
+if(!usuario){
+    window.location.href="contacto.html";
+}
+
+const mensaje = document.getElementById("mensaje");
+
+if(tipo === "nuevo"){
+    mensaje.innerText = "✨ Bienvenido " + usuario.nombre;
+}else{
+    mensaje.innerText = "💜 Bienvenido nuevamente " + usuario.nombre;
+}
+
+/* 🔥 desaparecer bienvenida después de 3 segundos */
+setTimeout(()=>{
+    const box = document.getElementById("bienvenidaBox");
+    box.classList.add("desaparecer");
+
+    setTimeout(()=>{
+        box.style.display="none";
+        document.querySelector(".container").style.display="none";
+        document.getElementById("panelUsuario").style.display="block";
+    },1000);
+
+},3000);
+
+</script>
+
+</body>
+</html>
